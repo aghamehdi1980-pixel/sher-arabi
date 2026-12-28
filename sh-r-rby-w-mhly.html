@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#fdfdfa">
+<link rel="icon" href="data:,">
+<title>شعر عربی و محلی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --poem-font:"Amiri"; --poem-scale:1;
+  --bg:#fdfdfa; --ink:#1c1b17; --muted:#7a766b; --line:#e8e4da;
+  --accent:#0f6a5c; --accent-soft:#eef5f2; --gold:#b08a3e;
+  --chip:#f4f1e9;
+}
+body.dark{
+  --bg:#141311; --ink:#ece7db; --muted:#9a958a; --line:#2c2a26;
+  --accent:#5fc4ae; --accent-soft:#1b2a26; --gold:#d3ab63; --chip:#211f1c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  transition:background .3s,color .3s;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;min-height:40px}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+/* header */
+header{padding:34px 0 8px;text-align:center}
+header .mark{font-family:"Amiri",serif;font-size:15px;color:var(--gold);letter-spacing:.5px}
+header h1{font-family:"Amiri",serif;font-weight:700;font-size:clamp(30px,6vw,42px);margin:6px 0 4px;line-height:1.5}
+header p{color:var(--muted);margin:0;font-size:14.5px;line-height:2}
+.topbar{display:flex;justify-content:center;gap:6px;margin-top:20px;flex-wrap:wrap}
+.topbar button{padding:8px 18px;border-radius:999px;font-size:15px;color:var(--muted)}
+.topbar button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.iconbtn{position:fixed;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;z-index:40;display:grid;place-items:center}
+
+main{padding-bottom:40px}
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}}
+
+/* search + categories */
+.search{margin:26px 0 6px;position:relative}
+.search input{
+  width:100%;padding:14px 46px 14px 16px;border:1px solid var(--line);border-radius:14px;
+  background:transparent;font-size:16px;outline:none;
+}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+.cats button{padding:7px 16px;border-radius:999px;background:var(--chip);font-size:14.5px;color:var(--muted)}
+.cats button.on{background:var(--accent);color:#fff;font-weight:700}
+body.dark .cats button.on{color:#0d1512}
+.count{text-align:center;color:var(--muted);font-size:13px;margin:14px 0 0}
+.cats button,.opts button,.topbar button,.act{transition:background-color .35s,color .35s}
+
+/* نوار تاریخ و شعر برگزیده */
+.livebar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:13px;line-height:1.9}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.featured{margin:28px 0 4px;padding:24px 8px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.f-label{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold);font-size:13.5px;font-weight:700;margin-bottom:14px}
+.featured .meta{font-size:13px;color:var(--gold);margin-bottom:12px}
+.featured .meta b{color:var(--muted);font-weight:500}
+.featured .trans{margin-top:14px}
+.featured .actions{display:flex;justify-content:center;gap:4px;margin-top:16px;flex-wrap:wrap}
+#featuredBody{transition:opacity .24s ease,transform .24s ease}
+#featuredBody.fading{opacity:0;transform:translateY(5px)}
+@media (prefers-reduced-motion:reduce){.livedot{animation:none}#featuredBody{transition:none}}
+
+/* poem list */
+.poem{padding:34px 6px 28px;border-bottom:1px solid var(--line);text-align:center}
+.poem .meta{font-size:13px;color:var(--gold);margin-bottom:12px}
+.poem .meta b{color:var(--muted);font-weight:500}
+.arabic{font-family:var(--poem-font,"Amiri"),serif;font-size:calc(clamp(22px,5.4vw,29px)*var(--poem-scale,1));line-height:2.15;font-weight:400}
+.arabic div{white-space:pre-wrap}
+.trans{margin-top:16px;color:var(--muted);font-size:15.5px;line-height:2.1}
+.trans.hidden{display:none}
+.poem .actions{display:flex;justify-content:center;gap:4px;margin-top:18px;flex-wrap:wrap}
+.act{padding:8px 14px;border-radius:999px;font-size:13.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.act:hover{background:var(--accent-soft);color:var(--accent)}
+.act svg{flex:none}
+.empty{text-align:center;color:var(--muted);padding:70px 0;line-height:2.2}
+
+/* reader */
+.reader{padding-top:26px;text-align:center}
+.back{color:var(--muted);font-size:14.5px;padding:8px 6px}
+.reader .meta{color:var(--gold);font-size:14px;margin:26px 0 6px}
+.reader h2{font-family:"Amiri",serif;font-size:24px;margin:0 0 30px;font-weight:700}
+.reader .arabic{line-height:2.3}
+.reader .trans{font-size:17px;margin-top:30px}
+.reader .rule{width:56px;height:1px;background:var(--gold);margin:34px auto 0;opacity:.7}
+.toolbar{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:30px}
+.toolbar .grp{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.toolbar .grp button{padding:8px 16px;font-size:15px}
+.toolbar .pill{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14.5px}
+.toolbar .pill.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.share-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.share-row a,.share-row button{
+  text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  padding:10px 20px;font-size:14.5px;display:inline-flex;align-items:center;min-height:44px;
+}
+.share-row a:hover,.share-row button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* forms (generate / poster) */
+.panel{max-width:620px;margin:30px auto 0}
+.panel h2{font-family:"Amiri",serif;text-align:center;font-size:26px;margin:0 0 6px}
+.panel .sub{text-align:center;color:var(--muted);font-size:14.5px;line-height:2;margin:0 0 28px}
+label.f{display:block;font-size:14px;color:var(--muted);margin:22px 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{padding:9px 18px;border-radius:999px;background:var(--chip);font-size:15px;color:var(--muted)}
+.opts button.on{background:var(--accent);color:#fff;font-weight:700}
+body.dark .opts button.on{color:#0d1512}
+.textin{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:transparent;font-size:16px;outline:none}
+.textin:focus{border-color:var(--accent)}
+.bigbtn{
+  display:block;width:100%;margin-top:30px;padding:15px;border-radius:14px;
+  background:var(--accent);color:#fff;font-size:16.5px;font-weight:700;min-height:54px;
+}
+body.dark .bigbtn{color:#0d1512}
+.result{margin-top:36px;text-align:center;border-top:1px solid var(--line);padding-top:34px;display:none}
+.result.on{display:block}
+.result .tag{color:var(--gold);font-size:13.5px;margin-bottom:14px}
+
+/* poster */
+canvas#poster{width:100%;max-width:440px;display:block;margin:28px auto 0;border-radius:16px;border:1px solid var(--line)}
+canvas#poster.story{max-width:300px}
+.dl-row{display:flex;gap:10px;margin-top:22px}
+.dl-row .bigbtn{margin-top:0}
+.ghostbtn{flex:1;padding:15px;border-radius:14px;border:1px solid var(--line);font-size:15.5px;min-height:54px}
+.toggle-line{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
+.toggle-line button{width:52px;height:32px;border-radius:999px;background:var(--chip);position:relative;flex:none;min-height:32px}
+.toggle-line button::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:.25s}
+.toggle-line button.on{background:var(--accent)}
+.toggle-line button.on::after{transform:translateX(-20px);background:#fff}
+
+footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 22px 110px;text-align:center;color:var(--muted);font-size:14px;line-height:2.2}
+footer button{color:var(--accent);font-size:14px;padding:8px 10px;text-decoration:underline;text-underline-offset:4px}
+
+/* bottom nav (mobile) */
+.bottomnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.bottomnav nav{display:grid;grid-template-columns:repeat(4,1fr)}
+.bottomnav button{padding:9px 4px 7px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px}
+.bottomnav button.on{color:var(--accent);font-weight:700}
+@media (max-width:720px){
+  .bottomnav{display:block}
+  .topbar{display:none}
+  header{padding-top:26px}
+}
+.toast{
+  position:fixed;bottom:96px;left:50%;transform:translate(-50%,16px);z-index:60;
+  background:var(--ink);color:var(--bg);padding:11px 24px;border-radius:999px;font-size:14.5px;
+  opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<button class="iconbtn" id="themeBtn" aria-label="حالت شب و روز">☾</button>
+
+<div class="wrap">
+  <header>
+    <div class="mark" id="markLine">✦ &nbsp;شعر عربی و محلی&nbsp; ✦</div>
+    <h1>ابوذیه، شعر اهوازی و عراقی</h1>
+    <p id="subLine">اشعار عربی و محلی همراه با ترجمهٔ فارسی؛<br>خلوت، آرام و فقط خودِ شعر.</p>
+    <div class="livebar">
+      <span class="livedot" aria-hidden="true"></span>
+      <span id="liveClock"></span>
+    </div>
+    <nav class="topbar" id="topNav">
+      <button data-view="home" class="on">اشعار</button>
+      <button data-view="gen">تولید شعر</button>
+      <button data-view="poster">عکس‌نوشته</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="view on" id="view-home">
+      <section class="featured" id="featured" aria-label="شعر برگزیده">
+        <div class="f-label"><span aria-hidden="true">✦</span> شعر برگزیده</div>
+        <div id="featuredBody"></div>
+      </section>
+      <div class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="جست‌وجو در شعر، شاعر یا موضوع…" aria-label="جست‌وجو">
+      </div>
+      <div class="cats" id="cats"></div>
+      <p class="count" id="count"></p>
+      <div id="list"></div>
+    </section>
+
+    <!-- READER -->
+    <section class="view" id="view-reader">
+      <div class="reader">
+        <button class="back" id="backBtn">→ بازگشت به اشعار</button>
+        <div class="meta" id="rMeta"></div>
+        <h2 id="rTitle"></h2>
+        <div class="arabic" id="rArabic"></div>
+        <div class="rule"></div>
+        <div class="trans" id="rTrans"></div>
+        <div class="toolbar">
+          <div class="grp">
+            <button id="fontMinus" aria-label="کوچک‌کردن فونت">− آ</button>
+            <button id="fontPlus" aria-label="بزرگ‌کردن فونت">+ آ</button>
+          </div>
+          <button class="pill on" id="transToggle">ترجمه</button>
+          <button class="pill" id="copyBtn">کپی شعر و ترجمه</button>
+          <button class="pill" id="toPosterBtn">عکس‌نوشته</button>
+          <button class="pill" id="nextPoemBtn">شعر تصادفی</button>
+        </div>
+        <div class="share-row" id="shareRow"></div>
+      </div>
+    </section>
+
+    <!-- GENERATE -->
+    <section class="view" id="view-gen">
+      <div class="panel">
+        <h2>تولید شعر</h2>
+        <p class="sub">موضوع و مناسبت را انتخاب کنید تا شعری تازه،<br>عربی یا محلی، همراه با ترجمه ساخته شود.</p>
+        <label class="f">موضوع و مناسبت</label>
+        <div class="opts" id="genTopics"></div>
+        <label class="f">سبک شعر</label>
+        <div class="opts" id="genStyles">
+          <button data-s="local" class="on">ابوذیهٔ محلی</button>
+          <button data-s="fasih">عربی فصیح</button>
+        </div>
+        <label class="f" for="genName">نام مخاطب (اختیاری) — مثلاً نام دوستتان</label>
+        <input class="textin" id="genName" type="text" placeholder="مثلاً: سجاد حیدری">
+        <button class="bigbtn" id="genBtn">ساختن شعر تازه</button>
+        <div class="result" id="genResult">
+          <div class="tag" id="genTag"></div>
+          <div class="arabic" id="genArabic"></div>
+          <div class="trans" id="genTrans"></div>
+          <div class="share-row" id="genShare"></div>
+          <div class="dl-row">
+            <button class="ghostbtn" id="genCopy">کپی شعر</button>
+            <button class="bigbtn" id="genPoster" style="flex:1">عکس‌نوشته از این شعر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER -->
+    <section class="view" id="view-poster">
+      <div class="panel">
+        <h2>عکس‌نوشته</h2>
+        <p class="sub" id="posterSub">شعری را از فهرست انتخاب کنید یا در بخش «تولید شعر» بسازید؛<br>سپس پس‌زمینه و اندازه را برگزینید و عکس را دانلود کنید.</p>
+        <label class="f">پس‌زمینه</label>
+        <div class="opts" id="bgOpts">
+          <button data-bg="sunrise" class="on">طلوع</button>
+          <button data-bg="palm">نخل</button>
+          <button data-bg="karoon">کارون</button>
+          <button data-bg="plain">ساده</button>
+        </div>
+        <label class="f">فونت عربی</label>
+        <div class="opts" id="fontOpts">
+          <button data-f="Amiri" class="on">امیری</button>
+          <button data-f="Aref Ruqaa">رقعه</button>
+          <button data-f="Scheherazade New">شهرزاد</button>
+          <button data-f="Lateef">لطیف</button>
+        </div>
+        <label class="f">اندازه</label>
+        <div class="opts" id="sizeOpts">
+          <button data-z="post" class="on">پست واتس‌اپ (مربع)</button>
+          <button data-z="story">استوری واتس‌اپ</button>
+        </div>
+        <div class="toggle-line" style="margin-top:14px">
+          <span>نمایش ترجمه روی عکس</span>
+          <button id="posterTrans" aria-label="نمایش ترجمه روی عکس"></button>
+        </div>
+        <label class="f" for="dedicate">تقدیم به (اختیاری)</label>
+        <input class="textin" id="dedicate" type="text" placeholder="مثلاً: برای دوست خوبم سجاد حیدری">
+        <canvas id="poster" width="1080" height="1080"></canvas>
+        <div class="dl-row">
+          <button class="bigbtn" id="dlBtn">دانلود عکس</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div>طراح و تولید کننده: مهدی طالقانی</div>
+  <button id="dlHtml">دانلود فایل HTML مستقل این سایت</button>
+</footer>
+
+<div class="bottomnav">
+  <nav id="bottomNav">
+    <button data-view="home" class="on">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      اشعار
+    </button>
+    <button data-view="gen">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      تولید شعر
+    </button>
+    <button data-view="poster">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+      عکس‌نوشته
+    </button>
+    <button id="bottomTheme">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      حالت شب
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= دادهٔ اشعار ================= */
+var CATS = ["همه","ابوذیه","صبح بخیر","دوستانه","مذهبی","عاشقانه","محلی اهوازی"];
+var POEMS = [
+ {t:"خویّ الما یفید", poet:"ابوذیهٔ محلی اهوازی", cat:"ابوذیه", tags:"دوست برادر رفیق وفا",
+  ar:["خویّ الما یفید ابضیج ونفاه","اترکه ولا تعدّه بزلم ونفاه","خویّ الزین مثل العین ونفاه","یظل یهمل علی طگّة خویّه"],
+  fa:["برادری که در تنگی و سختی به کار نیاید،","رهایش کن و او را در شمار مردان و رفقا نیاور؛","برادر خوب همچون چشم و بینی است:","اگر بینی را بزنی، چشم اشک می‌ریزد."]},
+ {t:"دموعی ابدم", poet:"ابوذیهٔ محلی اهوازی", cat:"ابوذیه", tags:"عاشقانه فراق اشک هجران",
+  ar:["دموعی ابدم یبو الطبعات لو سال","علیك ولا تلوم الحیل لو سال","فوگ النطع والسیّاف لو سال","السیف اهون من اصدودك علیّه"],
+  fa:["اشکم خون جاری است، ای خوش‌خوی، بر تو؛","سرزنشم مکن اگر از همهٔ مردم سراغت را گرفتم؛","اگر بر تختهٔ اعدام باشم و جلاد شمشیرش را بکشد،","شمشیر بر من آسان‌تر از روی‌گرداندن توست."]},
+ {t:"اهلاً یا نسیم الریح", poet:"ابوذیهٔ عراقی", cat:"ابوذیه", tags:"عاشقانه نسیم ورد الماس",
+  ar:["اهلاً یا نسیم الریح یا الماس","علی الّی شبّهوا خدّه الورد بالماس","الورد یذبل یصاحب حین یلماس","وذا مهما تقبّله احمرّ میّه"],
+  fa:["خوش آمدی ای نسیم باد، ای که می‌وزی؛","بر آن‌که گونه‌اش را گلِ سرخ و الماس خواندند؛","گل، ای رفیق، چون لمس شود پژمرده می‌شود،","اما این گونه هرچه ببوسی‌اش، سرخ‌تر می‌شود."]},
+ {t:"لا عن طمع عاشرتك", poet:"ابوذیهٔ عراقی", cat:"ابوذیه", tags:"دوست برادر وفا رفیق",
+  ar:["لا عن طمع عاشرتك وانا اخواك","اصبح بأوّل صیاحك وانا اخواك","انجان انت خویّ لی وانا اخواك","ابكُثر ما انشد علیك انشد علیّه"],
+  fa:["از روی طمع با تو نشست‌وبرخاست نکردم، برادر توام؛","با نخستین صدایت از خواب برمی‌خیزم، برادر توام؛","اگر تو برادر منی و من برادر تو،","به همان اندازه که سراغ تو را می‌گیرم، سراغ مرا بگیر."]},
+ {t:"تهوی الروح", poet:"ابوذیهٔ محلی اهوازی", cat:"محلی اهوازی", tags:"اصالت حکمت اهواز",
+  ar:["تهوی الروح ما یحصل یدلها","علی اهل المجد من اب یدلها","شوف الخنفسا مدّت یدلها","ترید اویا الوذن توگف سویّه"],
+  fa:["روح در جست‌وجوست و کسی را نمی‌یابد که راهش بنماید؛","از اهل بزرگی و اصالت، که پدرانشان راهنمایشان‌اند؛","ببین سوسک چگونه دستش را دراز کرده،","می‌خواهد در کنار اسب‌های اصیل بایستد!"]},
+ {t:"صباح الخير يا أهل الأهواز", poet:"پیام صبحگاهی محلی اهوازی", cat:"صبح بخیر", tags:"صبح اهواز سلام دعا واتساپ",
+  ar:["صباح الخير يا أهل الأهواز","صباحكم نور وبركة وسلامة","یا رب یومكم سعید وكلّه افراح واخبار زینة","والله یحفظكم ویحفظ اهلكم واحبابكم"],
+  fa:["صبح بخیر ای اهل اهواز،","صبحتان نور و برکت و سلامت باد؛","خدایا روزتان شاد و پر از خوشحالی و خبرهای خوب باشد،","و خدا شما و خانواده و عزیزانتان را حفظ کند."]},
+ {t:"صباح النور والسرور", poet:"پیام صبحگاهی محلی", cat:"صبح بخیر", tags:"صبح دعا رزق سلامتی واتساپ",
+  ar:["صباح النور والسرور یا غالین","صباحكم یاسمین وریحان","ويومكم خير ورزق وعافية","الله يفتح لكم أبواب الرزق ويبعد عنكم كلّ همٍّ وتعب"],
+  fa:["صبح نور و شادی بر شما عزیزان،","صبحتان یاسمن و ریحان باد؛","روزتان خیر و روزی و سلامتی،","خدا درهای روزی را به رویتان بگشاید و هر غم و خستگی را از شما دور کند."]},
+ {t:"الا ایها اللیل الطویل", poet:"امرؤالقیس", cat:"صبح بخیر", tags:"صبح شب فجر کلاسیک",
+  ar:["ألا أيّها الليل الطويل ألا انجلي","بصبحٍ وما الإصباح منك بأمثلِ","فیا لك من لیلٍ كأنّ نجومه","بكلّ مغار الفتل شدّت بیذبلِ"],
+  fa:["هان ای شب دراز، مگر سپیده‌دم برنمی‌دمد؟","با صبحی که از تو بهتر نیست؛","چه شبی! گویی ستارگانش","با ریسمان‌های تابیده به کوه یذبل بسته شده‌اند."]},
+ {t:"سلام علی الدنیا", poet:"امام شافعی", cat:"دوستانه", tags:"دوست رفیق صدیق وفا",
+  ar:["سلامٌ على الدنيا إذا لم يكن بها","صدیقٌ صدوقٌ صادق الوعد منصفا"],
+  fa:["سلام بر دنیا، اگر در آن نباشد","دوستی راستگو، وفادار به عهد و انصاف‌دار."]},
+ {t:"شرّ البلاد", poet:"متنبی", cat:"دوستانه", tags:"دوست رفیق غربت حکمت",
+  ar:["شرّ البلاد مكانٌ لا صدیق به","وشرّ ما يكسب الإنسان ما يصمُ"],
+  fa:["بدترین سرزمین، جایی است که دوستی در آن نباشد؛","و بدترین چیزی که انسان به دست می‌آورد، آن است که مایهٔ ننگش شود."]},
+ {t:"علیٌّ حبّه جنّة", poet:"منسوب به امام شافعی", cat:"مذهبی", tags:"امام علی ولایت حب",
+  ar:["علیٌّ حبّه جنّة","قسیم النار والجنّة","وصیّ المصطفی حقّاً","إمام الإنس والجنّة"],
+  fa:["دوستی علی سپر و پناه است؛","او قسمت‌کنندهٔ دوزخ و بهشت است؛","به‌راستی وصیّ پیامبر مصطفاست،","امام انسان‌ها و جنیان است."]},
+ {t:"احسن منك لم تر قطّ عینی", poet:"حسان بن ثابت", cat:"مذهبی", tags:"پیامبر مدح نبی محمد",
+  ar:["وأحسن منك لم تر قطّ عيني","وأجمل منك لم تلد النساءُ","خُلقت مبرّأً من كلّ عیبٍ","كأنّك قد خُلقت كما تشاءُ"],
+  fa:["نیکوتر از تو چشمم هرگز ندیده است،","و زیباتر از تو هیچ زنی نزاده است؛","از هر عیبی پاک آفریده شدی،","گویی چنان آفریده شدی که خود می‌خواستی."]},
+ {t:"دع الایام تفعل ما تشاء", poet:"منسوب به امام علی (ع)", cat:"مذهبی", tags:"امام علی حکمت صبر قضا",
+  ar:["دع الأيّام تفعل ما تشاء","وطب نفساً إذا حكم القضاءُ","ولا تجزع لحادثة اللیالی","فما لحوادث الدنیا بقاءُ"],
+  fa:["بگذار روزگار هرچه می‌خواهد بکند،","و چون قضا حکم کرد، دل آرام دار؛","از حادثه‌های شب‌ها بی‌تابی مکن،","که حادثه‌های دنیا ماندگار نیستند."]},
+ {t:"مدارس آیات", poet:"دعبل خزاعی", cat:"مذهبی", tags:"اهل بیت امام رضا مدح",
+  ar:["مدارس آیاتٍ خلت من تلاوةٍ","ومنزل وحیٍ مقفر العرصاتِ","لآل رسول الله بالخیف من منیً","وبالركن والتعریف والجمراتِ"],
+  fa:["مدرسه‌های آیات از تلاوت خالی شده‌اند،","و منزلگاه وحی، ویران و بی‌سکنه است؛","خانه‌های آل رسول خدا در خیفِ منا،","و در رکن و عرفات و جمرات…"]},
+ {t:"امرّ علی الدیار", poet:"قیس بن ملوّح (مجنون لیلی)", cat:"عاشقانه", tags:"لیلی عشق دیار مجنون",
+  ar:["أمرّ على الديار ديار ليلى","أُقبّل ذا الجدار وذا الجدارا","وما حبّ الدیار شغفن قلبی","ولكن حبّ من سكن الدیارا"],
+  fa:["از کنار خانه‌ها می‌گذرم، خانه‌های لیلی،","این دیوار و آن دیوار را می‌بوسم؛","عشق خانه‌ها دلم را نربوده است،","عشق کسی دلم را ربوده که در آن خانه‌ها ساکن است."]},
+ {t:"اراك عصیّ الدمع", poet:"ابوفراس حمدانی", cat:"عاشقانه", tags:"اشک صبر عشق فراق",
+  ar:["أراك عصيّ الدمع شيمتك الصبرُ","أما للهوى نهيٌ عليك ولا أمرُ","بلى أنا مشتاقٌ وعندي لوعةٌ","ولكنّ مثلی لا یُذاع له سرُّ"],
+  fa:["می‌بینمت که اشکت سرکش است و خوی تو صبر است؛","مگر عشق را بر تو نهی و فرمانی نیست؟","آری، مشتاقم و سوز درون دارم،","اما چون منی رازش فاش نمی‌شود."]},
+ {t:"قولی احبّك", poet:"نزار قبانی", cat:"عاشقانه", tags:"عشق دوستت دارم",
+  ar:["قولي أُحبّك كي تزيد وسامتي","فبغير حبّك لا أكون جميلا"],
+  fa:["بگو «دوستت دارم» تا زیبایی‌ام بیشتر شود،","که بی‌عشق تو زیبا نیستم."]},
+ {t:"عیناك غابتا نخیل", poet:"بدر شاکر السیّاب", cat:"عاشقانه", tags:"عراق نخل سحر چشم باران",
+  ar:["عیناك غابتا نخیلٍ ساعة السحر","أو شرفتان راح ينأى عنهما القمر","عیناك حین تبسمان تورق الكروم","وترقص الأضواء كالأقمار في نهر"],
+  fa:["چشمانت دو جنگل نخل است در لحظهٔ سحر،","یا دو ایوان که ماه از آن‌ها دور می‌شود؛","چشمانت چون لبخند می‌زنند، تاک‌ها برگ می‌دهند","و نورها چون ماه‌ها در رود می‌رقصند."]},
+ {t:"یا دجلة الخیر", poet:"محمد مهدی الجواهری", cat:"محلی اهوازی", tags:"عراق دجله وطن بغداد",
+  ar:["حیّیت سفحك عن بعدٍ فحیّینی","يا دجلة الخير يا أمّ البساتينِ","حيّيت سفحك ظمآناً ألوذ به","لوذ الحمائم بین الماء والطینِ"],
+  fa:["از دور دامنه‌ات را سلام گفتم، تو نیز سلامم ده،","ای دجلهٔ خیر، ای مادر بوستان‌ها؛","تشنه به دامنه‌ات سلام گفتم و به آن پناه بردم،","چون پناه کبوتران میان آب و گل."]},
+ {t:"الشمس اجمل فی بلادی", poet:"بدر شاکر السیّاب", cat:"محلی اهوازی", tags:"عراق وطن غربت خلیج",
+  ar:["الشمس أجمل في بلادي من سواها، والظلام","حتّى الظلام هناك أجمل، فهو يحتضن العراق"],
+  fa:["خورشید در سرزمین من از هر جای دیگر زیباتر است، و تاریکی…","حتی تاریکی آنجا زیباتر است، چرا که عراق را در آغوش دارد."]},
+ {t:"مرّینا بیكم حمد", poet:"مظفر النواب", cat:"محلی اهوازی", tags:"عراقی محلی قطار شب قهوه هل",
+  ar:["مرّینا بیكم حمد واحنا بقطار اللیل","وسمعنا دگّ گهوة وشمّینا ریحة هیل"],
+  fa:["از کنار شما گذشتیم، حمد، و ما در قطار شب بودیم؛","صدای کوبیدن قهوه را شنیدیم و بوی هل را استشمام کردیم."]},
+ {t:"علی قدر اهل العزم", poet:"متنبی", cat:"دوستانه", tags:"حکمت همت بزرگی عزم",
+  ar:["على قدر أهل العزم تأتي العزائمُ","وتأتي على قدر الكرام المكارمُ","وتعظم في عين الصغير صغارها","وتصغر في عين العظيم العظائمُ"],
+  fa:["اراده‌ها به اندازهٔ اهل اراده می‌آیند،","و بزرگواری‌ها به اندازهٔ بزرگواران؛","کارهای کوچک در چشم انسان کوچک، بزرگ می‌نمایند،","و کارهای بزرگ در چشم انسان بزرگ، کوچک‌اند."]},
+ {t:"الخيل والليل", poet:"متنبی", cat:"دوستانه", tags:"حکمت شجاعت اسب شب",
+  ar:["الخيل والليل والبيداء تعرفني","والسيف والرمح والقرطاس والقلمُ"],
+  fa:["اسب و شب و بیابان مرا می‌شناسند،","و شمشیر و نیزه و کاغذ و قلم نیز."]},
+ {t:"تغرّب عن الأوطان", poet:"امام شافعی", cat:"دوستانه", tags:"سفر حکمت غربت دانش",
+  ar:["تغرّب عن الأوطان في طلب العلا","وسافر ففي الأسفار خمس فوائدِ","تفرّج همٍّ واكتساب معيشةٍ","وعلمٍ وآدابٍ وصحبة ماجدِ"],
+  fa:["برای رسیدن به بزرگی از وطن‌ها دور شو","و سفر کن، که در سفر پنج سود است:","گشایش غم و کسب روزی و دانش،","و ادب و همنشینی انسان بزرگوار."]},
+ {t:"كن جميلاً", poet:"ایلیا ابوماضی", cat:"صبح بخیر", tags:"امید زیبایی زندگی صبح",
+  ar:["أيّها الشاكي وما بك داءُ","كن جميلاً تر الوجود جميلا","والذي نفسه بغير جمالٍ","لا يرى في الوجود شيئاً جميلا"],
+  fa:["ای ناله‌کننده‌ای که دردی نداری،","زیبا باش تا هستی را زیبا ببینی؛","آن‌که جانش از زیبایی تهی است،","در هستی هیچ چیز زیبایی نمی‌بیند."]},
+ {t:"قم للمعلّم", poet:"احمد شوقی", cat:"دوستانه", tags:"معلم احترام دانش",
+  ar:["قم للمعلّم وفّه التبجيلا","كاد المعلّم أن يكون رسولا"],
+  fa:["برخیز برای معلم و احترامش را کامل ادا کن،","نزدیک بود معلم پیامبر باشد."]},
+ {t:"الحبّ في الأرض", poet:"نزار قبانی", cat:"عاشقانه", tags:"عشق خیال",
+  ar:["الحبّ في الأرض بعضٌ من تخیّلنا","لو لم نجده عليها لاخترعناهُ"],
+  fa:["عشق در زمین، بخشی از خیال ماست؛","اگر آن را بر زمین نمی‌یافتیم، اختراعش می‌کردیم."]},
+ {t:"ولقد ذكرتك", poet:"عنترة بن شدّاد", cat:"عاشقانه", tags:"عشق جنگ لبخند",
+  ar:["ولقد ذكرتك والرماح نواهلٌ","منّي وبيض الهند تقطر من دمي","فوددت تقبيل السيوف لأنّها","لمعت كبارق ثغرك المتبسّمِ"],
+  fa:["تو را به یاد آوردم، حال آن‌که نیزه‌ها از خونم سیراب می‌شدند","و شمشیرهای هندی از خونم می‌چکیدند؛","آرزو کردم شمشیرها را ببوسم، چرا که","چون برق دندان‌های خندان تو می‌درخشیدند."]},
+ {t:"إذا هبّت رياحك", poet:"منسوب به امام علی (ع)", cat:"مذهبی", tags:"امام علی حکمت فرصت نیکی",
+  ar:["إذا هبّت رياحك فاغتنمها","فإنّ لكلّ خافقةٍ سكونُ","ولا تغفل عن الإحسان فيها","فما تدري السكون متى يكونُ"],
+  fa:["اگر بادهایت وزید، آن‌ها را غنیمت شمار،","که هر جنبنده‌ای را سکونی است؛","در آن هنگام از نیکی غافل مشو،","که نمی‌دانی سکون کی فرا می‌رسد."]},
+ {t:"صباح الخير والورد", poet:"پیام صبحگاهی محلی", cat:"صبح بخیر", tags:"صبح گل یاسمن دعا واتساپ",
+  ar:["صباح الخير والورد والياسمين","على قلوبكم الطيّبة يا غالين","يومكم سعادة ورزق وسلامة","والله يحفظكم من كلّ عين"],
+  fa:["صبح بخیر و گل و یاسمن","بر دل‌های پاک شما ای عزیزان؛","روزتان شادی و روزی و سلامت،","و خدا شما را از هر چشم بدی حفظ کند."]}
+];
+
+/* یکدست‌سازی املای عربی متن اشعار (ي و ك عربی) */
+POEMS.forEach(function(p){
+  p.ar=p.ar.map(function(l){return l.replace(/ی/g,"ي").replace(/ک/g,"ك")});
+});
+
+/* ================= ابزارها ================= */
+function $(id){return document.getElementById(id)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var toastTimer;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+function copyText(txt){
+  function done(){toast("کپی شد ✓")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallback()});
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=txt;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy");done()}catch(e){toast("کپی نشد؛ متن را دستی انتخاب کنید")}
+    document.body.removeChild(ta);
+  }
+}
+function poemText(p,withTrans){
+  var s=p.ar.join("\n");
+  if(withTrans&&p.fa) s+="\n\n"+p.fa.join("\n");
+  s+="\n\n— "+p.poet;
+  return s;
+}
+function shareLinks(el,p){
+  var txt=encodeURIComponent(poemText(p,true));
+  el.innerHTML=
+    '<a target="_blank" rel="noopener" href="https://wa.me/?text='+txt+'">واتس‌اپ</a>'+
+    '<a target="_blank" rel="noopener" href="https://t.me/share/url?url=&text='+txt+'">تلگرام</a>'+
+    '<a target="_blank" rel="noopener" href="https://eitaa.com/share/url?url=&text='+txt+'">ایتا</a>';
+}
+
+/* ================= ناوبری ================= */
+
+/* ================= نمایش ثابت اشعار =================
+   فونت شعر (امیری)، رنگ‌بندی، ترتیب شعرها و دسته‌بندی‌ها، شعر برگزیده و
+   پیش‌فرض‌های تولید شعر و عکس‌نوشته ثابت‌اند و با تازه کردن صفحه یا
+   گذشت زمان تغییر نمی‌کنند؛ فقط انتخاب‌های خود کاربر (حالت شب، شعر دیگر،
+   گزینه‌های عکس‌نوشته و مانند آن) نمایش را عوض می‌کند. */
+var poemOrder=POEMS.map(function(_,i){return i});
+var poemScale=1;
+var featuredPoem=POEMS[0];
+var lastHour=-1;
+function pickOther(n,cur){
+  if(n<2)return 0;
+  var x; do{x=Math.floor(Math.random()*n)}while(x===cur);
+  return x;
+}
+function reducedMotion(){
+  return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function applyPalette(){
+  var dark=document.body.classList.contains("dark");
+  var tc=$("themeColor"); if(tc)tc.setAttribute("content",dark?"#141311":"#fdfdfa");
+}
+function setGreeting(){
+  var h=new Date().getHours();
+  var g=h<5?"شب بخیر":h<11?"صبح بخیر":h<15?"روز بخیر":h<19?"عصر بخیر":"شب بخیر";
+  $("markLine").textContent="✦  "+g+"  ✦";
+}
+function renderFeatured(){
+  var p=featuredPoem; if(!p)return;
+  $("featuredBody").innerHTML=
+    '<div class="meta">'+esc(p.cat)+' &nbsp;·&nbsp; <b>'+esc(p.poet)+'</b></div>'+
+    '<div class="arabic">'+p.ar.map(function(l){return "<div>"+esc(l)+"</div>"}).join("")+'</div>'+
+    '<div class="trans">'+p.fa.map(esc).join("<br>")+'</div>'+
+    '<div class="actions">'+
+      '<button class="act" data-fact="read">خواندن</button>'+
+      '<button class="act" data-fact="copy">کپی</button>'+
+      '<button class="act" data-fact="poster">عکس‌نوشته</button>'+
+      '<button class="act" data-fact="next">↻ شعر دیگر</button>'+
+    '</div>';
+}
+function nextFeatured(){
+  var cur=featuredPoem?POEMS.indexOf(featuredPoem):-1;
+  featuredPoem=POEMS[pickOther(POEMS.length,cur)];
+  var body=$("featuredBody");
+  if(reducedMotion()||!body.innerHTML){renderFeatured();return}
+  body.classList.add("fading");
+  setTimeout(function(){renderFeatured();body.classList.remove("fading")},240);
+}
+$("featured").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-fact]"); if(!b||!featuredPoem)return;
+  var a=b.dataset.fact;
+  if(a==="read")openReader(featuredPoem);
+  else if(a==="copy")copyText(poemText(featuredPoem,true));
+  else if(a==="poster"){setPosterPoem(featuredPoem);show("poster")}
+  else if(a==="next")nextFeatured();
+});
+function updateClock(){
+  var now=new Date();
+  try{
+    var d=new Intl.DateTimeFormat("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    var t=new Intl.DateTimeFormat("fa-IR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
+    $("liveClock").textContent=d+" · ساعت "+t;
+  }catch(e){
+    $("liveClock").textContent=now.toLocaleString("fa-IR");
+  }
+  if(now.getHours()!==lastHour){
+    if(lastHour>=0)setGreeting();
+    lastHour=now.getHours();
+  }
+}
+function initStable(){
+  applyPalette();
+  setGreeting();
+  renderCats();
+  renderList();
+  renderFeatured();
+  setPosterPoem(featuredPoem);
+  updateClock();
+  setInterval(updateClock,1000);
+}
+
+var currentView="home";
+function show(view){
+  currentView=view;
+  ["home","reader","gen","poster"].forEach(function(v){
+    $("view-"+v).classList.toggle("on",v===view);
+  });
+  document.querySelectorAll("#topNav button,#bottomNav button[data-view]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.view===view||(view==="reader"&&b.dataset.view==="home"));
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(view==="poster") drawPoster();
+}
+document.querySelectorAll("#topNav button,#bottomNav button[data-view]").forEach(function(b){
+  b.addEventListener("click",function(){show(b.dataset.view)});
+});
+
+/* حالت شب */
+function toggleTheme(){
+  var dark=document.body.classList.toggle("dark");
+  $("themeBtn").textContent=dark?"☀":"☾";
+  applyPalette();
+  drawPoster();
+}
+$("themeBtn").addEventListener("click",toggleTheme);
+$("bottomTheme").addEventListener("click",toggleTheme);
+if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){
+  document.body.classList.add("dark"); $("themeBtn").textContent="☀";
+}
+
+/* ================= فهرست اشعار ================= */
+var activeCat="همه", showTransList=true;
+function renderCats(){
+  var cats=CATS.slice();
+  $("cats").innerHTML=cats.map(function(c){
+    return '<button data-cat="'+c+'"'+(c===activeCat?' class="on"':'')+'>'+c+'</button>';
+  }).join("");
+}
+$("cats").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  activeCat=b.dataset.cat;
+  document.querySelectorAll("#cats button").forEach(function(x){x.classList.toggle("on",x===b)});
+  renderList();
+});
+$("q").addEventListener("input",renderList);
+
+function filtered(){
+  var q=$("q").value.trim();
+  return poemOrder.map(function(i){return POEMS[i]}).filter(function(p){
+    if(activeCat!=="همه"&&p.cat!==activeCat)return false;
+    if(!q)return true;
+    var hay=(p.t+" "+p.poet+" "+p.cat+" "+p.tags+" "+p.ar.join(" ")+" "+p.fa.join(" "));
+    return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+  });
+}
+var eyeSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+function renderList(){
+  var items=filtered();
+  $("count").textContent=items.length?items.length.toLocaleString("fa-IR")+" شعر":"";
+  if(!items.length){
+    $("list").innerHTML='<div class="empty">شعری با این جست‌وجو پیدا نشد.<br>واژهٔ دیگری را امتحان کنید.</div>';
+    return;
+  }
+  $("list").innerHTML=items.map(function(p){
+    var i=POEMS.indexOf(p);
+    return '<article class="poem">'+
+      '<div class="meta">'+esc(p.cat)+' &nbsp;·&nbsp; <b>'+esc(p.poet)+'</b></div>'+
+      '<div class="arabic" dir="rtl">'+p.ar.map(function(l){return "<div>"+esc(l)+"</div>"}).join("")+'</div>'+
+      '<div class="trans'+(showTransList?"":" hidden")+'" data-trans>'+p.fa.map(esc).join("<br>")+'</div>'+
+      '<div class="actions">'+
+        '<button class="act" data-act="read" data-i="'+i+'">خواندن</button>'+
+        '<button class="act" data-act="trans" data-i="'+i+'">'+eyeSvg+' ترجمه</button>'+
+        '<button class="act" data-act="copy" data-i="'+i+'">کپی</button>'+
+        '<button class="act" data-act="poster" data-i="'+i+'">عکس‌نوشته</button>'+
+      '</div></article>';
+  }).join("");
+}
+$("list").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]"); if(!b)return;
+  var p=POEMS[+b.dataset.i];
+  if(b.dataset.act==="read") openReader(p);
+  else if(b.dataset.act==="copy") copyText(poemText(p,true));
+  else if(b.dataset.act==="poster"){ setPosterPoem(p); show("poster"); }
+  else if(b.dataset.act==="trans"){
+    var tr=b.closest(".poem").querySelector("[data-trans]");
+    tr.classList.toggle("hidden");
+  }
+});
+
+/* ================= صفحهٔ خواندن ================= */
+var currentPoem=POEMS[5], readerSize=30, readerTrans=true;
+function openReader(p){
+  currentPoem=p;
+  $("rMeta").textContent=p.cat+" · "+p.poet;
+  $("rTitle").textContent=p.t;
+  $("rArabic").innerHTML=p.ar.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
+  $("rArabic").style.fontSize=Math.round(readerSize*poemScale)+"px";
+  $("rTrans").innerHTML=p.fa.map(esc).join("<br>");
+  $("rTrans").style.display=readerTrans?"":"none";
+  $("transToggle").classList.toggle("on",readerTrans);
+  shareLinks($("shareRow"),p);
+  show("reader");
+}
+$("backBtn").addEventListener("click",function(){show("home")});
+$("fontPlus").addEventListener("click",function(){
+  readerSize=Math.min(46,readerSize+3); $("rArabic").style.fontSize=Math.round(readerSize*poemScale)+"px";
+});
+$("fontMinus").addEventListener("click",function(){
+  readerSize=Math.max(20,readerSize-3); $("rArabic").style.fontSize=Math.round(readerSize*poemScale)+"px";
+});
+$("transToggle").addEventListener("click",function(){
+  readerTrans=!readerTrans;
+  $("rTrans").style.display=readerTrans?"":"none";
+  this.classList.toggle("on",readerTrans);
+});
+$("copyBtn").addEventListener("click",function(){copyText(poemText(currentPoem,true))});
+$("toPosterBtn").addEventListener("click",function(){setPosterPoem(currentPoem);show("poster")});
+$("nextPoemBtn").addEventListener("click",function(){
+  var cur=POEMS.indexOf(currentPoem);
+  openReader(POEMS[pickOther(POEMS.length,cur)]);
+});
+
+/* ================= تولید شعر ================= */
+var TOPICS=["صبح بخیر","تولد","دوست","امام علی (ع)","عاشقانه","اهواز و کارون","مادر","موفقیت و امید"];
+var genTopic="صبح بخیر", genStyle="local", genPoem=null, genSeed=0, lastGenIdx={};
+$("genTopics").innerHTML=TOPICS.map(function(t,i){
+  return '<button data-t="'+t+'"'+(i===0?' class="on"':'')+'>'+t+'</button>';
+}).join("");
+$("genTopics").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  genTopic=b.dataset.t;
+  document.querySelectorAll("#genTopics button").forEach(function(x){x.classList.toggle("on",x===b)});
+});
+$("genStyles").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b)return;
+  genStyle=b.dataset.s;
+  document.querySelectorAll("#genStyles button").forEach(function(x){x.classList.toggle("on",x===b)});
+});
+
+/* قالب‌های شعر تازه؛ {name} با نام مخاطب جایگزین می‌شود */
+var TEMPLATES={
+ "صبح بخیر":{local:[
+   {ar:["صباح الخیر یا {name} یا نور العین","صباحك ورد ویاسمین وریحان","یا رب یومك سعید وكلّه افراح","وتعیش ابخیر وسلامة واطمئنان"],
+    fa:["صبح بخیر ای {name}، ای نور چشم،","صبحت گل و یاسمن و ریحان باد؛","خدایا روزت شاد و پر از خوشحالی باشد،","و در خیر و سلامت و آرامش زندگی کنی."]},
+   {ar:["یصبحك بالخیر یا وجه السرور","شمسك تشرق ویملي الدنیا نور","الله یفتح لك ابواب الرزق","ویبعد عنك كل همّ وشرور"],
+    fa:["صبحت به خیر ای چهرهٔ شادی،","خورشیدت بدمد و دنیا را پر از نور کند؛","خدا درهای روزی را به رویت بگشاید","و هر غم و بدی را از تو دور کند."]}],
+  fasih:[
+   {ar:["صباحك نورٌ یا {name} وسرورُ","ویومك خیرٌ والامانی حضورُ","اذا اشرقت شمس الصباح تبسّمت","لك الارض وازدانت بك الدهورُ"],
+    fa:["صبح تو نور است ای {name} و شادی،","و روزت خیر است و آرزوها حاضرند؛","چون خورشید صبح بدمد، زمین به رویت لبخند می‌زند","و روزگاران به تو آراسته می‌شوند."]}]},
+ "تولد":{local:[
+   {ar:["مبروك عید میلادك یا {name} الغالي","عسى ایّامك افراح ولیاليك سعیدة","كل عام وانت بخیر وصحّة وعافیة","وتحقق احلامك وتصیر ایّامك جدیدة"],
+    fa:["تولدت مبارک ای {name} عزیز،","روزهایت پر از شادی و شب‌هایت سعادتمند باد؛","هر سال در خیر و سلامت و عافیت باشی،","و آرزوهایت برآورده و روزهایت تازه شوند."]}],
+  fasih:[
+   {ar:["فی یوم میلادك ازدانت لیالینا","یا {name} یا فرحة العمر وامانینا","كلّ عامٍ وانت الخیر یجمعنا","وعمرك الورد یزهو فی روابینا"],
+    fa:["در روز تولدت شب‌هایمان آراسته شد،","ای {name}، ای شادی عمر و آرزوهایمان؛","هر سال تو خیری هستی که ما را گرد می‌آورد،","و عمرت گلی است که در تپه‌هایمان می‌شکفد."]}]},
+ "دوست":{local:[
+   {ar:["یا {name} یا خویّ الروح والگلب","صداقتك عندي اغلى من الذهب","اوگف ویاك ابكل شدّة وضیج","وما انساك لو طال الدرب"],
+    fa:["ای {name}، ای برادر روح و دل،","دوستی تو نزد من از طلا گران‌بهاتر است؛","در هر سختی و تنگنا کنارت می‌ایستم،","و اگر راه طولانی شود، فراموشت نمی‌کنم."]},
+   {ar:["الصدیج الزین ینعرف ابوقت الضیج","یا {name} انت السند وانت الرفیج","الله یحفظك ویخلیك النا","ویبعد عنك كل همّ وضیج"],
+    fa:["دوست خوب در وقت سختی شناخته می‌شود؛","ای {name}، تو پشتوانه و رفیقی؛","خدا حفظت کند و برایمان نگهت دارد،","و هر غم و تنگنایی را از تو دور کند."]}],
+  fasih:[
+   {ar:["یا {name} یا صدیق العمر والوفا","حبّك بقلبی ما تغیّر ولا جفا","ان ضاقت الدنیا وجدتك سنداً","وان غبت عنّی زاد شوقی واكتفى"],
+    fa:["ای {name}، ای دوست عمر و وفا،","محبت تو در دلم نه دگرگون شد و نه سرد؛","اگر دنیا تنگ شود، تو را پشتوانه یافتم،","و اگر از من دور شوی، شوقم بیشتر می‌شود."]}]},
+ "امام علی (ع)":{local:[
+   {ar:["یا علی یا باب العلم والهدى","حبّك ابگلبي نور ما ینطفي ابداً","انت الولي وانت امام المتّقین","وبحبّك نرجو الشفاعة والرضا"],
+    fa:["یا علی، ای درِ دانش و هدایت،","محبت تو در دلم نوری است که هرگز خاموش نمی‌شود؛","تو ولی و امام پرهیزگارانی،","و با محبت تو امید شفاعت و رضایت داریم."]}],
+  fasih:[
+   {ar:["یا علیّ یا امیر المؤمنینا","حبّك الفرض على كلّ یقینا","انت باب العلم من جاءك نجا","وبك الله یهدی المهتدینا"],
+    fa:["یا علی، ای امیر مؤمنان،","دوستی تو بر هر یقینی واجب است؛","تو درِ دانشی، هرکه به تو آمد نجات یافت،","و خدا به واسطهٔ تو هدایت‌جویان را هدایت می‌کند."]}]},
+ "عاشقانه":{local:[
+   {ar:["یا {name} یا حلوة العین والگلب","شوگي الك یكبر وما ینحسب","لو غبت عنّي تظل صورتك ابالي","وانت الحبیب وانت اغلى من الذهب"],
+    fa:["ای {name}، ای شیرینی چشم و دل،","شوقم به تو بزرگ می‌شود و به حساب نمی‌آید؛","اگر از من دور شوی، صورتت در خاطرم می‌ماند،","تو محبوبی و از طلا گران‌بهاتری."]}],
+  fasih:[
+   {ar:["احبّك یا {name} حبّاً لا یزولُ","وشوقی فی فؤادی لا یحولُ","اذا غبت استحال اللیل صبحاً","وان حضرت ازدهى عمری الجمیلُ"],
+    fa:["دوستت دارم ای {name}، دوست‌داشتنی که زوال نمی‌یابد،","و شوقم در دلم دگرگون نمی‌شود؛","اگر نباشی، شب صبح نمی‌شود،","و اگر حاضر شوی، عمر زیبایم می‌شکفد."]}]},
+ "اهواز و کارون":{local:[
+   {ar:["یا اهواز یا مدینة النخل والكارون","حبّك ابگلبي ما ینوصف ابحجون","علی ضفافك یحلى السهر والگعدة","واهلك اهل الكرم والطیب والحنون"],
+    fa:["ای اهواز، ای شهر نخل و کارون،","محبت تو در دلم با سخن وصف نمی‌شود؛","بر کناره‌هایت شب‌نشینی و دورهمی شیرین است،","و مردمت اهل کرم و مهربانی و دل‌نوازی‌اند."]}],
+  fasih:[
+   {ar:["سلامٌ على الاهواز ما لاح نخلها","وما سال كارونٌ یغنّی لاهلها","مدینة حبٍّ والكرامة تاجها","واهل الوفا والطیب فیها اصلها"],
+    fa:["سلام بر اهواز تا نخل‌هایش می‌درخشند،","و تا کارون برای مردمانش آواز می‌خواند؛","شهری از محبت که کرامت تاج اوست،","و اهل وفا و مهربانی ریشهٔ آن‌اند."]}]},
+ "مادر":{local:[
+   {ar:["یمّه یا نور البیت وحنانه","دعواتج تحفظنا ابكل زمانه","الله یطوّل عمرج ویخلیج النا","وانتي الجنّة ابدنیانا وامانه"],
+    fa:["مادر، ای نور خانه و مهربانی‌اش،","دعاهایت در هر زمان ما را حفظ می‌کند؛","خدا عمرت را طولانی کند و برایمان نگهت دارد،","تو بهشت دنیای ما و امان آنی."]}],
+  fasih:[
+   {ar:["امّی یا نبع الحنان الصافی","دعواتك الحصن الذی یحمینی","ما زلت طفلاً فی حنانك امّی","وبقربك الدنیا تروق لعینی"],
+    fa:["مادرم، ای سرچشمهٔ مهربانی پاک،","دعاهایت دژی است که مرا حفظ می‌کند؛","هنوز در مهربانی تو کودکی‌ام، مادرم،","و در کنارت دنیا به چشمم زیبا می‌شود."]}]},
+ "موفقیت و امید":{local:[
+   {ar:["لا تیأس یا {name} والله ویاك","باچر تشرق شمسك ویحلى دنیاك","اصبر وخلّي املك بالله كبیر","وكل تعب الیوم یصیر ذكرى وراك"],
+    fa:["ناامید نشو ای {name}، خدا با توست؛","فردا خورشیدت می‌دمد و دنیایت شیرین می‌شود؛","صبر کن و امیدت به خدا بزرگ باشد،","و خستگی امروز خاطره‌ای پشت سرت می‌شود."]}],
+  fasih:[
+   {ar:["انهض یا {name} فالامانی قریبةٌ","واصبر فانّ الصبر مفتاح الفرج","ما خاب من جعل الرجاء طریقه","وسعى الى العلیاء فی كلّ درج"],
+    fa:["برخیز ای {name} که آرزوها نزدیک‌اند،","و صبر کن که صبر کلید گشایش است؛","ناامید نشد آن‌که امید را راه خود کرد","و در هر پله به سوی بلندی کوشید."]}]}
+};
+
+/* قالب‌های افزوده برای تازه‌تر شدن تولید شعر */
+var EXTRA_TEMPLATES={
+ "صبح بخیر":{local:[
+   {ar:["يصبحكم الله بالخير يا اهل الطيب","صباحكم ورد ونسيمه يهبّ","يا رب يومكم فرح وسعادة","وقلوبكم عامرة بالحبّ"],
+    fa:["خدا صبحتان را به خیر کند ای اهل مهربانی،","صبحتان گل است و نسیمش می‌وزد؛","خدایا روزتان شادی و سعادت باشد","و دل‌هایتان سرشار از محبت."]}],
+  fasih:[
+   {ar:["صباح الخير يا وجه الصباحِ","ونور الشمس يهديك النجاحا","جعل الله يومك كلّ خيرٍ","وقلبك عامراً بالانشراحِ"],
+    fa:["صبح بخیر ای چهرهٔ صبح،","نور خورشید تو را به موفقیت رهنمون شود؛","خدا روزت را سراسر خیر قرار دهد","و دلت را سرشار از گشایش و آرامش."]}]},
+ "تولد":{local:[
+   {ar:["اليوم يومك يا {name} يا غالي","والفرحة تملأ الدنيا حواليك","كلّ عام وانت بخير وسلامة","والله يحقّق كلّ امانيك"],
+    fa:["امروز روز توست ای {name} عزیز،","و شادی دنیا را پیرامونت پر کرده است؛","هر سال در خیر و سلامت باشی،","و خدا همهٔ آرزوهایت را برآورده کند."]}],
+  fasih:[
+   {ar:["في عيد ميلادك غنّى الورد وابتسما","يا {name} يا نجمةً في ليلنا ارتسما","كلّ عامٍ وانت للأفراح عنوانٌ","وعمرك بالخير والإيمان قد وُسما"],
+    fa:["در روز تولدت گل آواز خواند و لبخند زد،","ای {name}، ای ستاره‌ای که در شب ما نقش بست؛","هر سال تو عنوان شادی‌ها باشی،","و عمرت با خیر و ایمان نشانه‌دار شود."]}]},
+ "دوست":{local:[
+   {ar:["يا {name} يا رفيق الدرب والسنين","وجودك بحياتي فرح وحنين","الله يديم المحبّة بيننا","ويحفظك من كلّ شرٍّ وعين"],
+    fa:["ای {name}، ای رفیق راه و سال‌ها،","بودنت در زندگی‌ام شادی و دلتنگی شیرین است؛","خدا محبت میان ما را پایدار بدارد","و تو را از هر بدی و چشم بدی حفظ کند."]}],
+  fasih:[
+   {ar:["صديق العمر يا {name} الوفيّ","بقربك ينجلي همّي الخفيّ","أدام الله ودّك في فؤادي","فأنت الأخ والقلب الصفيّ"],
+    fa:["ای دوست عمر، ای {name} وفادار،","در کنارت غم پنهانم برطرف می‌شود؛","خدا محبتت را در دلم پایدار بدارد،","که تو برادر و دل پاکی."]}]},
+ "امام علی (ع)":{local:[
+   {ar:["يا علي يا سيّدي يا ابا الحسنين","حبّك بقلوبنا نور العين","نرجو شفاعتك يوم الحساب","يا باب مدينة العلم والدين"],
+    fa:["یا علی، ای سرورم، ای پدر حسن و حسین،","محبت تو در دل‌هایمان نور چشم است؛","در روز حساب امید شفاعت تو را داریم،","ای درِ شهر دانش و دین."]}],
+  fasih:[
+   {ar:["سلامٌ على المرتضى حيدرِ","إمام الهدى والفتى الأزهرِ","بحبّ عليٍّ ننال الرضا","ونرجو الشفاعة في المحشرِ"],
+    fa:["سلام بر مرتضی حیدر،","امام هدایت و جوانمرد درخشان؛","با دوستی علی به رضایت می‌رسیم","و در محشر امید شفاعت داریم."]}]},
+ "عاشقانه":{local:[
+   {ar:["يا {name} يا سكّر ايّامي وحلاها","عيونك بحر وانا غرقان بهواها","لو تبتسم تشرق الدنيا بعيوني","وانت الروح وانت غاية مناها"],
+    fa:["ای {name}، ای شیرینی روزهایم،","چشمانت دریاست و من غرق عشق آنم؛","اگر لبخند بزنی، دنیا در چشمانم می‌درخشد،","تو روحی و نهایت آرزوی آنی."]}],
+  fasih:[
+   {ar:["يا {name} يا قمراً في سمائي","حبّك يسكن قلبي ودمائي","ان غبت عنّي طال ليلي حزيناً","وان جئت أشرق صبحي وهنائي"],
+    fa:["ای {name}، ای ماه آسمانم،","عشق تو در قلب و خونم ساکن است؛","اگر از من دور شوی، شبم غمگین و طولانی می‌شود،","و اگر بیایی، صبح و آسایشم می‌درخشد."]}]},
+ "اهواز و کارون":{local:[
+   {ar:["اهواز يا امّ النخل والطيبة","اهلج كرام وقلوبهم قريبة","كارونج يغنّي على ضفافه","والحبّ بترابج له هيبة"],
+    fa:["اهواز، ای مادر نخل و مهربانی،","مردمت بزرگوارند و دل‌هایشان نزدیک است؛","کارونت بر کناره‌هایش آواز می‌خواند،","و محبت در خاک تو شکوهی دارد."]}],
+  fasih:[
+   {ar:["اهواز يا مدينة النخيلِ","فيك الكرم والطيب الأصيلُ","كارونك يجري بالحياة مغنّياً","واهلك اهل الوفا الجميلُ"],
+    fa:["اهواز، ای شهر نخل‌ها،","در تو کرم و مهربانی اصیل است؛","کارونت با زندگی آوازخوان جاری است،","و مردمت اهل وفای زیبا هستند."]}]},
+ "مادر":{local:[
+   {ar:["يمّه يا تاج الراس والروح","حبّج بقلبي ما يروح","دعواتج ستر وحماية النا","والله يطوّل عمرج ويشفي الجروح"],
+    fa:["مادر، ای تاج سر و روح،","محبتت در دلم از بین نمی‌رود؛","دعاهایت پوشش و پناه ماست،","خدا عمرت را طولانی کند و زخم‌ها را شفا دهد."]}],
+  fasih:[
+   {ar:["امّي يا قلباً يفيض حنانا","وجهك نورٌ يملأ الأكوانا","رضاك جنّتي ودعاؤك حصني","حفظك الله عمراً وأمانا"],
+    fa:["مادرم، ای دلی که از مهربانی لبریز است،","چهره‌ات نوری است که جهان‌ها را پر می‌کند؛","رضایت تو بهشت من و دعایت دژ من است،","خدا تو را در عمر و امنیت حفظ کند."]}]},
+ "موفقیت و امید":{local:[
+   {ar:["شدّ حيلك يا {name} ولا تنهزم","النجاح يجي بعد الصبر والعزم","باچر تفرح وتشوف ثمرة تعبك","والله وياك بكلّ خطوة وحلم"],
+    fa:["قوی باش ای {name} و شکست نخور،","موفقیت پس از صبر و اراده می‌آید؛","فردا شاد می‌شوی و ثمرهٔ خستگی‌ات را می‌بینی،","و خدا در هر گام و رؤیا با توست."]}],
+  fasih:[
+   {ar:["سر يا {name} نحو المجد والعلا","فالصبر مفتاح النجاح والمنى","من جدّ في سعيه نال مطلبه","ومن يتوكّل على الله يلقى الهدى"],
+    fa:["ای {name} به سوی شکوه و بلندی گام بردار،","که صبر کلید موفقیت و آرزوست؛","هرکه در کوشش جدی باشد به خواسته‌اش می‌رسد،","و هرکه بر خدا توکل کند هدایت را می‌یابد."]}]}
+};
+Object.keys(EXTRA_TEMPLATES).forEach(function(t){
+  if(!TEMPLATES[t])return;
+  ["local","fasih"].forEach(function(st){
+    (EXTRA_TEMPLATES[t][st]||[]).forEach(function(tpl){TEMPLATES[t][st].push(tpl)});
+  });
+});
+$("genBtn").addEventListener("click",function(){
+  var bank=TEMPLATES[genTopic][genStyle];
+  genSeed=(genSeed+1)%997;
+  var gkey=genTopic+"|"+genStyle;
+  var tidx=pickOther(bank.length,(gkey in lastGenIdx)?lastGenIdx[gkey]:-1);
+  lastGenIdx[gkey]=tidx;
+  var tpl=bank[tidx];
+  var name=$("genName").value.trim()||"غالي";
+  var faName=$("genName").value.trim()||"عزیز";
+  genPoem={
+    t:genTopic, poet:"شعر تازه · "+(genStyle==="local"?"ابوذیهٔ محلی":"عربی فصیح"),
+    cat:genTopic, tags:"",
+    ar:tpl.ar.map(function(l){return l.split("{name}").join(name).replace(/ی/g,"ي").replace(/ک/g,"ك")}),
+    fa:tpl.fa.map(function(l){return l.split("{name}").join(faName)})
+  };
+  $("genTag").textContent="شعر تازه در موضوع «"+genTopic+"» — برای شعری دیگر، دوباره دکمه را بزنید";
+  $("genArabic").innerHTML=genPoem.ar.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
+  $("genTrans").innerHTML=genPoem.fa.map(esc).join("<br>");
+  shareLinks($("genShare"),genPoem);
+  $("genResult").classList.add("on");
+  $("genResult").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("genCopy").addEventListener("click",function(){if(genPoem)copyText(poemText(genPoem,true))});
+$("genPoster").addEventListener("click",function(){
+  if(!genPoem)return;
+  setPosterPoem(genPoem);
+  var n=$("genName").value.trim();
+  if(n&&!$("dedicate").value) $("dedicate").value="برای "+n;
+  show("poster");
+});
+
+/* ================= عکس‌نوشته ================= */
+var posterPoem=POEMS[5];
+var posterBg="sunrise", posterFont="Amiri", posterSize="post", posterTransOn=false;
+function setPosterPoem(p){
+  posterPoem=p;
+  $("posterSub").textContent="شعر انتخابی: «"+p.t+"» — "+p.poet;
+  drawPoster();
+}
+function optsWire(id,fn){
+  $(id).addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b)return;
+    document.querySelectorAll("#"+id+" button").forEach(function(x){x.classList.toggle("on",x===b)});
+    fn(b);
+  });
+}
+optsWire("bgOpts",function(b){posterBg=b.dataset.bg;drawPoster()});
+optsWire("fontOpts",function(b){posterFont=b.dataset.f;drawPoster()});
+optsWire("sizeOpts",function(b){
+  posterSize=b.dataset.z;
+  $("poster").classList.toggle("story",posterSize==="story");
+  drawPoster();
+});
+$("posterTrans").addEventListener("click",function(){
+  posterTransOn=!posterTransOn; this.classList.toggle("on",posterTransOn); drawPoster();
+});
+$("dedicate").addEventListener("input",drawPoster);
+
+function palm(ctx,x,y,s,color){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineCap="round";
+  ctx.lineWidth=13;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(14,-120,4,-235); ctx.stroke();
+  ctx.lineWidth=8;
+  for(var i=0;i<9;i++){
+    var a=Math.PI*(0.08+i*0.115);
+    var ex=Math.cos(a)*150, ey=-235-Math.sin(a)*78+42;
+    ctx.beginPath(); ctx.moveTo(4,-235);
+    ctx.quadraticCurveTo(Math.cos(a)*85,-235-Math.sin(a)*95,ex,ey); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(-10,-224,11,0,7); ctx.arc(18,-220,10,0,7); ctx.fill();
+  ctx.restore();
+}
+var sceneSeed=20261228; /* بذر ثابت تا صحنهٔ عکس‌نوشته با هر بار باز شدن یکسان بماند */
+function seededRand(seed){
+  return function(){
+    seed=(seed*1664525+1013904223)>>>0;
+    return seed/4294967296;
+  };
+}
+function drawScene(ctx,W,H){
+  var rnd=seededRand(sceneSeed);
+  var g;
+  if(posterBg==="sunrise"){
+    g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#1d3a5f"); g.addColorStop(.45,"#7a5a7e");
+    g.addColorStop(.72,"#e08a4e"); g.addColorStop(1,"#f6c177");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#ffffff";
+    for(var si=0;si<80;si++){
+      ctx.globalAlpha=rnd()*0.65;
+      ctx.beginPath(); ctx.arc(rnd()*W,rnd()*H*0.45,rnd()*2+0.6,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    var sunY=H*(0.64+rnd()*0.10), sunX=W*(0.34+rnd()*0.32);
+    var rg=ctx.createRadialGradient(sunX,sunY,10,sunX,sunY,W*0.55);
+    rg.addColorStop(0,"rgba(255,236,190,.95)"); rg.addColorStop(.25,"rgba(255,205,130,.55)");
+    rg.addColorStop(1,"rgba(255,205,130,0)");
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#ffedb8";
+    ctx.beginPath(); ctx.arc(sunX,sunY,W*0.085,0,7); ctx.fill();
+    ctx.fillStyle="rgba(24,32,52,.92)";
+    ctx.beginPath(); ctx.moveTo(0,H);
+    ctx.quadraticCurveTo(W*0.3,sunY+H*0.10,W*0.62,sunY+H*0.16);
+    ctx.quadraticCurveTo(W*0.85,sunY+H*0.20,W,sunY+H*0.14);
+    ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+    palm(ctx,W*(0.07+rnd()*0.10),H*0.99,1.0+rnd()*0.4,"rgba(16,24,40,.95)");
+    palm(ctx,W*(0.84+rnd()*0.10),H*0.995,0.7+rnd()*0.4,"rgba(16,24,40,.95)");
+    return {fg:"#fff8ec",sub:"rgba(255,244,220,.88)",shadow:true};
+  }
+  if(posterBg==="palm"){
+    g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#0d3b34"); g.addColorStop(.6,"#14655a"); g.addColorStop(1,"#1d8a72");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#ffffff";
+    for(var mi=0;mi<70;mi++){
+      ctx.globalAlpha=rnd()*0.55;
+      ctx.beginPath(); ctx.arc(rnd()*W,rnd()*H*0.55,rnd()*1.8+0.6,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    var moonX=W*(0.66+rnd()*0.22), moonY=H*(0.09+rnd()*0.10);
+    ctx.fillStyle="rgba(255,240,200,.16)";
+    ctx.beginPath(); ctx.arc(moonX,moonY,W*0.16,0,7); ctx.fill();
+    ctx.fillStyle="#f7e7bd";
+    ctx.beginPath(); ctx.arc(moonX,moonY,W*0.055,0,7); ctx.fill();
+    palm(ctx,W*(0.05+rnd()*0.09),H*1.0,1.3+rnd()*0.45,"rgba(6,32,28,.9)");
+    palm(ctx,W*(0.88+rnd()*0.08),H*1.0,0.95+rnd()*0.4,"rgba(6,32,28,.85)");
+    palm(ctx,W*(0.18+rnd()*0.10),H*1.0,0.65+rnd()*0.35,"rgba(6,32,28,.55)");
+    return {fg:"#fdf6e3",sub:"rgba(253,246,227,.85)",shadow:true};
+  }
+  if(posterBg==="karoon"){
+    g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#f2d8a7"); g.addColorStop(.42,"#eebd8a");
+    g.addColorStop(.55,"#7fb3b0"); g.addColorStop(1,"#2e6f7a");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fff3d0";
+    var kSunX=W*(0.32+rnd()*0.36);
+    ctx.beginPath(); ctx.arc(kSunX,H*0.40,W*0.07,0,7); ctx.fill();
+    /* پل سفید اهواز */
+    ctx.strokeStyle="rgba(70,52,38,.9)"; ctx.lineWidth=10; ctx.lineCap="round";
+    var by=H*0.545;
+    ctx.beginPath(); ctx.moveTo(0,by); ctx.lineTo(W,by); ctx.stroke();
+    ctx.lineWidth=7;
+    ctx.beginPath(); ctx.moveTo(W*0.18,by); ctx.quadraticCurveTo(W*0.5,by-H*0.20,W*0.82,by); ctx.stroke();
+    ctx.lineWidth=3.5;
+    for(var i=1;i<10;i++){
+      var x=W*(0.18+i*0.064), t=i/10;
+      var topY=by-H*0.20*2*t*(1-t)*2/2-H*0.02;
+      ctx.beginPath(); ctx.moveTo(x,by); ctx.lineTo(x,Math.min(by-6,topY+H*0.10)); ctx.stroke();
+    }
+    /* موج‌های رود */
+    ctx.strokeStyle="rgba(255,255,255,.4)"; ctx.lineWidth=4;
+    var wavePh=rnd()*6.28;
+    for(var r=0;r<6;r++){
+      var yy=H*(0.62+r*0.06);
+      ctx.beginPath();
+      for(var xx=0;xx<=W;xx+=24){
+        var yv=yy+Math.sin(xx/70+r*1.7+wavePh)*7;
+        if(xx===0)ctx.moveTo(xx,yv); else ctx.lineTo(xx,yv);
+      }
+      ctx.stroke();
+    }
+    palm(ctx,W*(0.04+rnd()*0.06),H*0.56,0.5+rnd()*0.3,"rgba(46,60,40,.9)");
+    palm(ctx,W*(0.92+rnd()*0.05),H*0.56,0.45+rnd()*0.3,"rgba(46,60,40,.9)");
+    return {fg:"#2b2118",sub:"rgba(43,33,24,.85)",foot:"rgba(255,248,232,.92)",shadow:false};
+  }
+  /* ساده */
+  var dark=document.body.classList.contains("dark");
+  ctx.fillStyle=dark?"#171613":"#fbf8f1"; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=dark?"rgba(211,171,99,.55)":"rgba(176,138,62,.55)";
+  ctx.lineWidth=3; ctx.strokeRect(46,46,W-92,H-92);
+  ctx.lineWidth=1; ctx.strokeRect(62,62,W-124,H-124);
+  ctx.fillStyle=dark?"#d3ab63":"#b08a3e";
+  ctx.font="44px Amiri, serif"; ctx.textAlign="center";
+  ctx.fillText(["✦","❀","✿","❁","✧"][Math.floor(rnd()*5)],W/2,150);
+  return {fg:dark?"#f0e9d8":"#26221a",sub:dark?"rgba(240,233,216,.75)":"rgba(38,34,26,.7)",shadow:false};
+}
+function wrapLine(ctx,text,maxW){
+  if(ctx.measureText(text).width<=maxW)return[text];
+  var words=text.split(" "),lines=[],cur="";
+  words.forEach(function(w){
+    var test=cur?cur+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w}
+    else cur=test;
+  });
+  if(cur)lines.push(cur);
+  return lines;
+}
+function drawPoster(){
+  var cv=$("poster"); if(!cv)return;
+  var W=1080, H=posterSize==="story"?1920:1080;
+  cv.width=W; cv.height=H;
+  var ctx=cv.getContext("2d");
+  var theme=drawScene(ctx,W,H);
+  var p=posterPoem;
+  ctx.textAlign="center"; ctx.direction="rtl";
+  if(theme.shadow){ctx.shadowColor="rgba(0,0,0,.45)";ctx.shadowBlur=18;ctx.shadowOffsetY=3}
+  /* اندازهٔ فونت متناسب با طول مصرع‌ها */
+  var fs=76, lines=[];
+  while(fs>34){
+    ctx.font="700 "+fs+"px '"+posterFont+"', serif";
+    lines=[];
+    p.ar.forEach(function(l){wrapLine(ctx,l,W-220).forEach(function(x){lines.push(x)})});
+    var lh=fs*1.85, total=lines.length*lh;
+    if(total<H*0.52)break;
+    fs-=6;
+  }
+  var lh2=fs*1.85;
+  var blockH=lines.length*lh2;
+  var transLines=posterTransOn&&p.fa?p.fa:[];
+  if(transLines.length)blockH+=40+transLines.length*52;
+  var y=H/2-blockH/2+fs*0.75-(posterBg==="karoon"?H*0.21:0);
+  ctx.fillStyle=theme.fg;
+  ctx.font="700 "+fs+"px '"+posterFont+"', serif";
+  lines.forEach(function(l){ctx.fillText(l,W/2,y);y+=lh2});
+  if(transLines.length){
+    y+=6;
+    ctx.font="400 37px Vazirmatn, Tahoma, sans-serif";
+    ctx.fillStyle=theme.sub;
+    transLines.forEach(function(l){
+      wrapLine(ctx,l,W-240).forEach(function(x){ctx.fillText(x,W/2,y);y+=52});
+    });
+  }
+  ctx.shadowBlur=theme.shadow?12:0;
+  var ded=$("dedicate").value.trim();
+  ctx.font="500 38px Vazirmatn, Tahoma, sans-serif";
+  ctx.fillStyle=theme.foot||theme.sub;
+  if(ded)ctx.fillText(ded,W/2,H-150);
+  ctx.font="400 30px Vazirmatn, Tahoma, sans-serif";
+  ctx.globalAlpha=.75;
+  ctx.fillText(p.poet,W/2,H-96);
+  ctx.globalAlpha=1;
+}
+$("dlBtn").addEventListener("click",function(){
+  drawPoster();
+  var a=document.createElement("a");
+  a.download="aks-neveshte-"+(posterSize==="story"?"story":"post")+".png";
+  a.href=$("poster").toDataURL("image/png");
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("عکس دانلود شد ✓");
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
+
+/* دانلود HTML مستقل */
+$("dlHtml").addEventListener("click",function(){
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sher-arabi-mahali.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("فایل HTML دانلود شد ✓");
+});
+
+initStable();
+</script>
+</body>
+</html>
